@@ -201,3 +201,22 @@ footer.site a { color: var(--sub); }
 .others .d { font-size: 15px; color: var(--sub); margin: 10px 0 0; line-height: 1.75; }
 @media (max-width: 900px) { .others { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .others { grid-template-columns: 1fr; } }
+
+/* 公開中のアプリ（3列のカード） */
+.cards.three { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cards.three .pic { aspect-ratio: 4 / 5; }
+.cards.three .d { font-size: 14.5px; }
+@media (max-width: 860px) {
+  .cards.three { grid-template-columns: 1fr; max-width: 640px; }
+  .cards.three .card { display: grid; grid-template-columns: 150px 1fr; }
+  .cards.three .pic { aspect-ratio: auto; height: 100%; min-height: 220px; }
+  .cards.three .acts { grid-column: 1 / -1; padding: 14px 16px 16px; border-top: 1px solid var(--line); flex-direction: row; }
+  .cards.three .acts .btn { flex: 1; width: auto; }
+}
+@media (max-width: 560px) {
+  .cards.three .card { grid-template-columns: 112px 1fr; }
+  .cards.three .pic { min-height: 180px; }
+  .cards.three .acts { flex-direction: column; }
+  .cards.three .acts .btn { width: 100%; }
+}
+.intro { padding: 44px 16px 8px; }
