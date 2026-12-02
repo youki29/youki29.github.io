@@ -220,3 +220,9 @@ footer.site a { color: var(--sub); }
   .cards.three .acts .btn { width: 100%; }
 }
 .intro { padding: 44px 16px 8px; }
+
+/* 公開中が4本のとき：広い画面は4列、中くらいは2列（860px 以下は .cards.three と同じ1列） */
+.cards.three.four { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cards.three.four .pic { aspect-ratio: 3 / 4; }
+@media (max-width: 1040px) { .cards.three.four { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+@media (max-width: 860px) { .cards.three.four { grid-template-columns: 1fr; max-width: 640px; } .cards.three.four .pic { aspect-ratio: auto; } }
